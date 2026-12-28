@@ -1,0 +1,16 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_DB: replay
+      CLICKHOUSE_USER: replay
+      CLICKHOUSE_PASSWORD: ${REPLAY_PASSWORD:?Set a temporary REPLAY_PASSWORD}
+    ports:
+      - "127.0.0.1:18123:8123"
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user replay --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
